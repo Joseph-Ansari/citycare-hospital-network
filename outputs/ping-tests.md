@@ -35,4 +35,4 @@ Result of the final run of each test.
 | 14 | Annex Wards | Annex Admin | 10.20.0.202 | 4/4 | Pass |
 | 15 | Annex Clinics | Annex Admin | 10.20.0.202 | 4/4 | Pass |
 
-Tests 2, 4 and 5 lost 1 packet on the first attempt and received 4/4 when repeated.
+An earlier run had first-packet timeouts; these cleared on repeat.
