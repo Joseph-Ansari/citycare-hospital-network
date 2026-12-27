@@ -1,5 +1,20 @@
 # Ping tests
 
+## Matrix
+
+| From \ To | Main Wards | Main Clinics | Main Admin | Annex Wards | Annex Clinics | Annex Admin |
+|---|---|---|---|---|---|---|
+| Main Wards | - | Pass | Pass | Pass | Pass | Pass |
+| Main Clinics |  | - | Pass | Pass | Pass | Pass |
+| Main Admin |  |  | - | Pass | Pass | Pass |
+| Annex Wards |  |  |  | - | Pass | Pass |
+| Annex Clinics |  |  |  |  | - | Pass |
+| Annex Admin |  |  |  |  |  | - |
+
+Each pair was tested in one direction; a successful ping includes the reply path.
+
+## Test list
+
 Result of the final run of each test.
 
 | # | From | To | Destination IP | Replies | Result |
