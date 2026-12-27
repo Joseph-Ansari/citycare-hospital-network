@@ -1,0 +1,56 @@
+C:\>ping 10.10.1.138
+
+Pinging 10.10.1.138 with 32 bytes of data:
+
+Reply from 10.10.1.138: bytes=32 time=11ms TTL=127
+Reply from 10.10.1.138: bytes=32 time=12ms TTL=127
+Reply from 10.10.1.138: bytes=32 time=11ms TTL=127
+Reply from 10.10.1.138: bytes=32 time=15ms TTL=127
+
+Ping statistics for 10.10.1.138:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 11ms, Maximum = 15ms, Average = 12ms
+
+C:\>ping 10.20.0.10
+
+Pinging 10.20.0.10 with 32 bytes of data:
+
+Reply from 10.20.0.10: bytes=32 time=11ms TTL=126
+Reply from 10.20.0.10: bytes=32 time=11ms TTL=126
+Reply from 10.20.0.10: bytes=32 time=14ms TTL=126
+Reply from 10.20.0.10: bytes=32 time=13ms TTL=126
+
+Ping statistics for 10.20.0.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 11ms, Maximum = 14ms, Average = 12ms
+
+C:\>ping 10.20.0.138
+
+Pinging 10.20.0.138 with 32 bytes of data:
+
+Reply from 10.20.0.138: bytes=32 time=34ms TTL=126
+Reply from 10.20.0.138: bytes=32 time=12ms TTL=126
+Reply from 10.20.0.138: bytes=32 time=11ms TTL=126
+Reply from 10.20.0.138: bytes=32 time=22ms TTL=126
+
+Ping statistics for 10.20.0.138:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 11ms, Maximum = 34ms, Average = 19ms
+
+C:\>ping 10.20.0.202
+
+Pinging 10.20.0.202 with 32 bytes of data:
+
+Reply from 10.20.0.202: bytes=32 time=10ms TTL=126
+Reply from 10.20.0.202: bytes=32 time=21ms TTL=126
+Reply from 10.20.0.202: bytes=32 time=12ms TTL=126
+Reply from 10.20.0.202: bytes=32 time=22ms TTL=126
+
+Ping statistics for 10.20.0.202:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 10ms, Maximum = 22ms, Average = 16ms
+
