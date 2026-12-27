@@ -1,0 +1,23 @@
+PING TEST TABLE - every VLAN to every other VLAN, both campuses
+
+FROM \ TO       Main-Wards Main-Clinics Main-Admin Annex-Wards Annex-Clinics Annex-Admin
+Main-Wards      -          Pass         Pass       Pass        Pass          Pass
+Main-Clinics    Pass       -            Pass       Pass        Pass          Pass
+Main-Admin      Pass       Pass         -          Pass        Pass          Pass
+Annex-Wards     Pass       Pass         Pass       -           Pass          Pass
+Annex-Clinics   Pass       Pass         Pass       Pass        -             Pass
+Annex-Admin     Pass       Pass         Pass       Pass        Pass          -
+
+Each pair was pinged from one side. The reverse cell is marked Pass
+because a successful ping needs both the request and the reply path.
+
+PC addresses
+Main-Wards     10.10.0.10
+Main-Clinics   10.10.1.10
+Main-Admin     10.10.1.138
+Annex-Wards    10.20.0.10
+Annex-Clinics  10.20.0.138
+Annex-Admin    10.20.0.202
+
+Source outputs: ping-MAIN-WARDS.txt, ping-MAIN-CLINICS.txt,
+ping-MAIN-ADMIN.txt, ping-ANNEX-WARDS.txt, ping-ANNEX-CLINICS.txt
