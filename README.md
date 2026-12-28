@@ -1,99 +1,80 @@
-# CityCare Hospital: two-campus network with Rapid PVST+
+# CityCare Hospital: five injected faults (Task 10)
 
-A Cisco Packet Tracer lab of a hospital network with a Main campus and an Annex. Each campus has separate VLANs for Wards, Clinics and Admin, two core switches and two access switches. All addresses and host counts are sample values.
+A fault-finding test built on the two-campus network from the previous task.
 
-## Contents
+- [troubleshooting.md](troubleshooting.md): user complaints only (give this to the person being tested)
+- [faults.md](faults.md): answer key with causes and fixes
+- [configs/](configs/): working configs
+- [outputs/](outputs/): show output captured while each fault was active
 
-- [Topology](#topology)
-- [VLAN matrix](#vlan-matrix)
-- [Addressing table](#addressing-table)
-- [Cabling](#cabling)
-- [Design choices](#design-choices)
-- [Results and evidence](#results-and-evidence)
-- [Troubleshooting notes](#troubleshooting-notes)
-- [Known limits](#known-limits)
+## Baseline changes since the previous task
 
-## Topology
+These are part of the working network used for every fault.
 
-![Packet Tracer topology](topology.png)
+1. **Patient records server.** Add a Server-PT named PATIENT-SRV to MAIN-ASW1 F0/4. IP 10.10.1.139, mask 255.255.255.192, gateway 10.10.1.129. Leave HTTP on.
 
-Summary drawing (its host counts are usable addresses per subnet, not planned hosts):
+        ! MAIN-ASW1
+        interface fa0/4
+         switchport mode access
+         switchport access vlan 30
+         spanning-tree portfast
 
-![Summary drawing](citycare-topology.png)
+2. **Port security on the Annex Admin port.** Then ping 10.20.0.193 from ANNEX-ADMIN so the switch learns its MAC address. Note the PC's MAC address before fault 3.
 
-Each campus has 1 Cisco 2911 router, 4 Cisco 2960 switches and 3 test PCs.
+        ! ANNEX-ASW1
+        interface fa0/3
+         switchport port-security
+         switchport port-security maximum 1
+         switchport port-security mac-address sticky
+         switchport port-security violation shutdown
 
-## VLAN matrix
+The working file is `baseline.pkt`.
 
-The same on both campuses.
+## Reproducing a fault
 
-| VLAN | Name | CORE1 | CORE2 | Access port (ASW1 and ASW2) | Blocked on access switches |
-|---|---|---|---|---|---|
-| 10 | Wards | Root (4096) | Secondary (8192) | F0/1 | F0/24 |
-| 20 | Clinics | Root (4096) | Secondary (8192) | F0/2 | F0/24 |
-| 30 | Admin | Secondary (8192) | Root (4096) | F0/3 | F0/23 |
+Open `baseline.pkt`, make only the one change below, test, then close **without saving**.
 
-## Addressing table
+| Fault | Change to make |
+|---|---|
+| 1 | MAIN-ASW1: `interface fa0/1`, `shutdown` |
+| 2 | MAIN-CORE1: `interface fa0/24`, `switchport trunk allowed vlan remove 20` |
+| 3 | ANNEX-ADMIN PC: Config > FastEthernet0, change the MAC address, then ping 10.20.0.193 |
+| 4 | MAIN-R1: `no ip route 10.20.0.0 255.255.254.0 10.0.0.2` |
+| 5 | MAIN-R1: paste the block below |
 
-| Campus | VLAN | Hosts planned | Subnet | Usable | Gateway | Test PC |
-|---|---|---|---|---|---|---|
-| Main | 10 Wards | 200 | 10.10.0.0/24 | 254 | 10.10.0.1 | 10.10.0.10 |
-| Main | 20 Clinics | 100 | 10.10.1.0/25 | 126 | 10.10.1.1 | 10.10.1.10 |
-| Main | 30 Admin | 50 | 10.10.1.128/26 | 62 | 10.10.1.129 | 10.10.1.138 |
-| Annex | 10 Wards | 100 | 10.20.0.0/25 | 126 | 10.20.0.1 | 10.20.0.10 |
-| Annex | 20 Clinics | 50 | 10.20.0.128/26 | 62 | 10.20.0.129 | 10.20.0.138 |
-| Annex | 30 Admin | 25 | 10.20.0.192/27 | 30 | 10.20.0.193 | 10.20.0.202 |
+    ip access-list extended BLOCK-WEB
+     deny tcp 10.10.0.0 0.0.0.255 host 10.10.1.139 eq 80
+     permit ip any any
+    interface g0/0.10
+     ip access-group BLOCK-WEB in
 
-WAN link: 10.0.0.0/30 (MAIN-R1 10.0.0.1, ANNEX-R1 10.0.0.2). The test PCs are all on ASW1.
+Each command block is typed in `enable` then `configure terminal`. The configs for all devices are in [configs/](configs/).
 
-## Cabling
+## Network
 
-The same on both campuses.
+Screenshot taken with fault 1 active (red link at MAIN-WARDS).
 
-| From | To | Purpose |
-|---|---|---|
-| R1 G0/0 | CORE1 F0/24 | 802.1Q trunk to the gateways |
-| CORE1 G0/1-2 | CORE2 G0/1-2 | LACP EtherChannel (Po1) |
-| CORE1 F0/1, F0/2 | ASW1, ASW2 F0/23 | Trunk uplinks |
-| CORE2 F0/1, F0/2 | ASW1, ASW2 F0/24 | Trunk uplinks |
+![Topology with fault 1 active](outputs/fault1-topology.png)
 
-MAIN-R1 G0/1 connects to ANNEX-R1 G0/1.
+## Test flow
 
-## Design choices
+```mermaid
+flowchart LR
+  A[Open baseline.pkt] --> B[Inject one fault] --> C[Capture output] --> D[Apply fix] --> E[Test again] --> F[Close without saving]
+```
 
-- **VLSM:** each subnet is sized for its planned hosts, so larger departments get larger subnets.
-- **Split root bridges:** CORE1 is root for Wards and Clinics, CORE2 for Admin, so both uplinks carry traffic. Each core is secondary for the other's VLANs.
-- **LACP EtherChannel:** two core-to-core links act as one logical link, and one can fail without losing it.
-- **Router-on-a-stick:** one router subinterface per VLAN provides the gateways.
-- **Static routes:** each router reaches the other campus through one /23 summary.
+## Results
 
-## Results and evidence
+| # | Fault | Layer | While broken | After fix |
+|---|---|---|---|---|
+| 1 | Ward PC port shut down | 1 Physical | Fa0/1 administratively down; ping 0/4 | Ward ping 4/4 |
+| 2 | Clinics VLAN removed from trunk | 2 Data link | VLAN 20 missing; Clinics ping 0/3, Wards 4/4 | Not captured |
+| 3 | Port security violation | 2 Data link | Secure-shutdown, 1 violation; ping 0/4 | Ping 4/4 |
+| 4 | Static route removed | 3 Network | No Annex route; ping 0/4, local ping 4/4 | Ping 4/4 |
+| 5 | Web traffic blocked by ACL | 4 Transport | Ping 4/4; page Request Timeout; 32 deny matches | Not captured |
 
-- [Ping test table](outputs/00-ping-test-table.md): all 15 pairs passed
-- [Root bridge, blocked port and EtherChannel proof](outputs/00-stp-etherchannel-proof.txt)
-- [Packet Tracer file](project.pkt)
+Healthy checks: [outputs/00-baseline.txt](outputs/00-baseline.txt). Text outputs were copied from the lab terminal, and long parts are shortened.
 
-| Device | Running config | Spanning tree | EtherChannel |
-|---|---|---|---|
-| MAIN-R1 | [config](configs/MAIN-R1.txt) | - | - |
-| MAIN-CORE1 | [config](configs/MAIN-CORE1.txt) | [output](outputs/MAIN-CORE1-spanning-tree.txt) | [output](outputs/MAIN-CORE1-etherchannel.txt) |
-| MAIN-CORE2 | [config](configs/MAIN-CORE2.txt) | [output](outputs/MAIN-CORE2-spanning-tree.txt) | [output](outputs/MAIN-CORE2-etherchannel.txt) |
-| MAIN-ASW1 | [config](configs/MAIN-ASW1.txt) | [output](outputs/MAIN-ASW1-spanning-tree.txt) | - |
-| MAIN-ASW2 | [config](configs/MAIN-ASW2.txt) | [output](outputs/MAIN-ASW2-spanning-tree.txt) | - |
-| ANNEX-R1 | [config](configs/ANNEX-R1.txt) | - | - |
-| ANNEX-CORE1 | [config](configs/ANNEX-CORE1.txt) | [output](outputs/ANNEX-CORE1-spanning-tree.txt) | [output](outputs/ANNEX-CORE1-etherchannel.txt) |
-| ANNEX-CORE2 | [config](configs/ANNEX-CORE2.txt) | [output](outputs/ANNEX-CORE2-spanning-tree.txt) | [output](outputs/ANNEX-CORE2-etherchannel.txt) |
-| ANNEX-ASW1 | [config](configs/ANNEX-ASW1.txt) | [output](outputs/ANNEX-ASW1-spanning-tree.txt) | - |
-| ANNEX-ASW2 | [config](configs/ANNEX-ASW2.txt) | [output](outputs/ANNEX-ASW2-spanning-tree.txt) | - |
+### Fault 5 browser result
 
-Switch config files also include `show vlan brief`. The text files were assembled from terminal output copied during the lab.
-
-## Troubleshooting notes
-
-- **All pings failed at first.** The router subinterfaces, VLANs and trunks were correct. `ipconfig` showed the PC had no IP address. Setting the PC addresses fixed it.
-- **First ping sometimes lost one packet.** Repeating the ping returned 4 of 4.
-
-## Known limits
-
-- Each router connects only to CORE1, so CORE1 and the router are single points of failure for gateway traffic.
-- On the Main campus, VLAN 1 (unused) did not converge as planned: MAIN-ASW2 reports itself as root, MAIN-CORE2 uses Fa0/2 instead of Po1 as its root port, and MAIN-ASW1 shows no root port. VLANs 10, 20 and 30 converged as designed.
+![Request Timeout](outputs/fault5-browser.png)

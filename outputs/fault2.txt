@@ -1,0 +1,64 @@
+=== MAIN-CORE1 (fault active) ===
+MAIN-CORE1#show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      1
+Fa0/1       on           802.1q         trunking      1
+Fa0/2       on           802.1q         trunking      1
+Fa0/24      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Po1         1-1005
+Fa0/1       1-1005
+Fa0/2       1-1005
+Fa0/24      1-19,21-1005
+
+Port        Vlans allowed and active in management domain
+Po1         1,10,20,30
+Fa0/1       1,10,20,30
+Fa0/2       1,10,20,30
+Fa0/24      1,10,30
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po1         1,10,20,30
+Fa0/1       1,10,20,30
+Fa0/2       1,10,20,30
+Fa0/24      1,10,30
+
+MAIN-CORE1#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/3, Fa0/4, Fa0/5, Fa0/6
+                                                Fa0/7, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/13, Fa0/14
+                                                Fa0/15, Fa0/16, Fa0/17, Fa0/18
+                                                Fa0/19, Fa0/20, Fa0/21, Fa0/22
+                                                Fa0/23
+10   Wards                            active
+20   Clinics                          active
+30   Admin                            active
+1002 fddi-default                     active
+1003 token-ring-default               active
+1004 fddinet-default                  active
+1005 trnet-default                    active
+
+=== MAIN-CLINICS (fault active) ===
+C:\>ping 10.10.1.1
+
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.10.1.1:
+    Packets: Sent = 3, Received = 0, Lost = 3 (100% loss),
+Control-C
+
+=== MAIN-WARDS (fault active, not affected) ===
+C:\>ping 10.10.0.1
+
+Reply from 10.10.0.1: bytes=32 time<1ms TTL=255
+Reply from 10.10.0.1: bytes=32 time<1ms TTL=255
+Reply from 10.10.0.1: bytes=32 time=12ms TTL=255
+Reply from 10.10.0.1: bytes=32 time=10ms TTL=255
+
+Ping statistics for 10.10.0.1:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),

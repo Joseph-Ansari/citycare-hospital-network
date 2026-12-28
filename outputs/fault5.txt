@@ -1,0 +1,25 @@
+=== MAIN-WARDS (fault active) ===
+C:\>ping 10.10.1.139
+
+Reply from 10.10.1.139: bytes=32 time<1ms TTL=127
+Reply from 10.10.1.139: bytes=32 time<1ms TTL=127
+Reply from 10.10.1.139: bytes=32 time<1ms TTL=127
+Reply from 10.10.1.139: bytes=32 time=1ms TTL=127
+
+Ping statistics for 10.10.1.139:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+
+Web Browser, http://10.10.1.139: "Request Timeout" (see fault5-browser.png)
+
+=== MAIN-R1 (fault active) ===
+MAIN-R1#show access-lists
+Extended IP access list BLOCK-WEB
+    10 deny tcp 10.10.0.0 0.0.0.255 host 10.10.1.139 eq www (32 match(es))
+    20 permit ip any any (4 match(es))
+
+MAIN-R1#show ip interface g0/0.10
+GigabitEthernet0/0.10 is up, line protocol is up (connected)
+  Internet address is 10.10.0.1/24
+  Outgoing access list is not set
+  Inbound  access list is BLOCK-WEB
+(other lines omitted)

@@ -1,0 +1,69 @@
+=== ANNEX-ADMIN (fault active) ===
+C:\>ipconfig /all
+FastEthernet0 Connection:(default port)
+   Physical Address................: 0000.1111.2222
+   IPv4 Address....................: 10.20.0.202
+   Subnet Mask.....................: 255.255.255.224
+   Default Gateway.................: 10.20.0.193
+(IPv6, DHCP, DNS and Bluetooth lines omitted)
+
+C:\>ping 10.20.0.193
+
+Request timed out.
+Request timed out.
+Request timed out.
+Request timed out.
+
+Ping statistics for 10.20.0.193:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+=== ANNEX-ASW1 (fault active) ===
+ANNEX-ASW1#show port-security interface fa0/3
+Port Security              : Enabled
+Port Status                : Secure-shutdown
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0000.1111.2222:30
+Security Violation Count   : 1
+
+ANNEX-ASW1#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/1        unassigned      YES manual up                    up
+FastEthernet0/2        unassigned      YES manual up                    up
+FastEthernet0/3        unassigned      YES manual down                  down
+FastEthernet0/4        unassigned      YES manual down                  down
+FastEthernet0/5        unassigned      YES manual down                  down
+FastEthernet0/6        unassigned      YES manual down                  down
+FastEthernet0/7        unassigned      YES manual down                  down
+FastEthernet0/8        unassigned      YES manual down                  down
+FastEthernet0/9        unassigned      YES manual down                  down
+FastEthernet0/10       unassigned      YES manual down                  down
+FastEthernet0/11       unassigned      YES manual down                  down
+FastEthernet0/12       unassigned      YES manual down                  down
+FastEthernet0/13       unassigned      YES manual down                  down
+FastEthernet0/14       unassigned      YES manual down                  down
+FastEthernet0/15       unassigned      YES manual down                  down
+FastEthernet0/16       unassigned      YES manual down                  down
+FastEthernet0/17       unassigned      YES manual down                  down
+FastEthernet0/18       unassigned      YES manual down                  down
+FastEthernet0/19       unassigned      YES manual down                  down
+FastEthernet0/20       unassigned      YES manual down                  down
+FastEthernet0/21       unassigned      YES manual down                  down
+(listing continues; rest not captured)
+
+=== After fix ===
+C:\>ping 10.20.0.193
+
+Reply from 10.20.0.193: bytes=32 time<1ms TTL=255
+Reply from 10.20.0.193: bytes=32 time<1ms TTL=255
+Reply from 10.20.0.193: bytes=32 time=1ms TTL=255
+Reply from 10.20.0.193: bytes=32 time=13ms TTL=255
+
+Ping statistics for 10.20.0.193:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),

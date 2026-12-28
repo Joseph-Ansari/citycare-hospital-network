@@ -1,0 +1,19 @@
+=== ANNEX-ASW1 (healthy) ===
+ANNEX-ASW1#show port-security interface fa0/3
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Maximum MAC Addresses      : 1
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0009.7C95.55CA:30
+Security Violation Count   : 0
+(other lines omitted)
+
+=== MAIN-WARDS (healthy) ===
+C:\>ping 10.10.1.139
+Request timed out.
+Reply from 10.10.1.139: bytes=32 time<1ms TTL=127
+Reply from 10.10.1.139: bytes=32 time<1ms TTL=127
+Reply from 10.10.1.139: bytes=32 time<1ms TTL=127
+    Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),
+(first packet lost, likely ARP)
