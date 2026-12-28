@@ -28,7 +28,7 @@ These are part of the working network used for every fault.
          switchport port-security mac-address sticky
          switchport port-security violation shutdown
 
-The working file is `baseline.pkt`.
+The working file is `baseline.pkt`, saved with no fault active. Its device configs are saved as text in [configs/](configs/), so each fault starts from that working state and can be checked against it.
 
 ## Reproducing a fault
 
