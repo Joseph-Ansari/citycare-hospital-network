@@ -1,0 +1,6 @@
+OPNsense live log, 2026-12-29 (selected lines copied from the screenshots)
+WARDS   In 17:27:55 TCP 172.16.10.10:39292 -> 1.1.1.1:443     pass
+CLINICS In 17:27:55 TCP 172.16.20.10:34012 -> 1.1.1.1:443     pass
+ADMIN   In 17:27:55 TCP 172.16.30.10:51366 -> 1.1.1.1:443     block
+GUEST   In 17:28:00 TCP 172.16.40.10:46722 -> 1.1.1.1:443     pass
+GUEST   In 17:28:00 TCP 172.16.40.10:59964 -> 172.16.30.1:443 block
