@@ -59,5 +59,5 @@ Do not show this to the person being tested.
 | Fix | interface g0/0.10 > no ip access-group BLOCK-WEB in |
 | Expected fix result | http://10.10.1.139 loads on MAIN-WARDS |
 | Seen while broken | Ping 4/4; page Request Timeout; 32 deny matches |
-| Seen after fix | No inbound ACL on G0/0.10 (after-fault5.txt); page load not captured |
+| Seen after fix | No inbound ACL on G0/0.10 (after-fault5.txt); page loads (after-fault5-browser.png) |
 | Evidence | [fault5.txt](outputs/fault5.txt) |

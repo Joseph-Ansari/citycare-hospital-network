@@ -556,7 +556,9 @@ interface g0/0.10
 ```
 
 ### After
-The records page load after the fix was not captured. The show output below confirms the ACL is no longer applied.
+After removing the ACL, `http://10.10.1.139` loads again on MAIN-WARDS (before: Request Timeout). Screenshot taken after all five faults were fixed.
+
+![Records page loads after the fix](outputs/after-fault5-browser.png)
 
 Show output after the fix (captured after all five faults were fixed):
 ```

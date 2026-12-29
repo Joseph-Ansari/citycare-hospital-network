@@ -15,3 +15,5 @@ flowchart LR
 - `baseline.pkt`: working network (never save it with a fault active)
 
 ![Topology](citycare-topology.png)
+
+- [outputs/after-fault5-browser.png](outputs/after-fault5-browser.png): records page loading after the fix
