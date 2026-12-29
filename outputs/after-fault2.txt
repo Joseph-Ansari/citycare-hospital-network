@@ -1,0 +1,13 @@
+Captured after all five faults were fixed.
+
+MAIN-CORE1#show interfaces trunk
+Port        Vlans allowed on trunk
+Po1         1-1005
+Fa0/1       1-1005
+Fa0/2       1-1005
+Fa0/24      1-1005
+Port        Vlans allowed and active in management domain
+Fa0/24      1,10,20,30
+Port        Vlans in spanning tree forwarding state and not pruned
+Fa0/24      1,10,20,30
+(other lines omitted)

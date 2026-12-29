@@ -1,0 +1,38 @@
+MAIN-WARDS reachability test (summary lines; first runs of 10.20.0.1 and 10.20.0.10 were 3/4)
+
+C:\>ping 10.10.0.1
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.10.1.1
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.10.1.129
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.20.0.1
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.20.0.129
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.20.0.193
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.10.1.139
+    Packets: Sent = 4, Received = 3, Lost = 1 (25% loss)
+
+C:\>ping 10.20.0.10
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.10.1.10
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.10.1.138
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.20.0.138
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+C:\>ping 10.20.0.202
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+

@@ -1,0 +1,11 @@
+Captured after all five faults were fixed.
+
+ANNEX-ASW1#show port-security interface fa0/3
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Maximum MAC Addresses      : 1
+Sticky MAC Addresses       : 1
+Last Source Address:Vlan   : 0009.7C95.55CA:30
+Security Violation Count   : 0
+(other lines omitted)

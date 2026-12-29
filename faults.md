@@ -23,7 +23,7 @@ Do not show this to the person being tested.
 | Fix | interface fa0/24 > switchport trunk allowed vlan add 20 |
 | Expected fix result | VLAN 20 is listed on the trunk again and MAIN-CLINICS pings 10.10.1.1 |
 | Seen while broken | VLAN 20 missing; Clinics ping 0/3, Wards 4/4 |
-| Seen after fix | Not captured |
+| Seen after fix | Fa0/24 carries VLANs 1,10,20,30 (after-fault2.txt) |
 | Evidence | [fault2.txt](outputs/fault2.txt) |
 
 ## Fault 3: Port security violation (Layer 2 Data link)
@@ -59,5 +59,5 @@ Do not show this to the person being tested.
 | Fix | interface g0/0.10 > no ip access-group BLOCK-WEB in |
 | Expected fix result | http://10.10.1.139 loads on MAIN-WARDS |
 | Seen while broken | Ping 4/4; page Request Timeout; 32 deny matches |
-| Seen after fix | Not captured |
+| Seen after fix | No inbound ACL on G0/0.10 (after-fault5.txt); page load not captured |
 | Evidence | [fault5.txt](outputs/fault5.txt) |

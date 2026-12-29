@@ -1,0 +1,11 @@
+Captured after all five faults were fixed.
+
+MAIN-ASW1#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/1        unassigned      YES manual up                    up
+FastEthernet0/2        unassigned      YES manual up                    up
+FastEthernet0/3        unassigned      YES manual up                    up
+FastEthernet0/4        unassigned      YES manual up                    up
+FastEthernet0/23        unassigned      YES manual up                    up
+FastEthernet0/24        unassigned      YES manual up                    up
+(unused ports omitted: down)

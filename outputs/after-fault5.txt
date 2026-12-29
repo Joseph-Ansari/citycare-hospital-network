@@ -1,0 +1,8 @@
+Captured after all five faults were fixed.
+
+MAIN-R1#show ip interface g0/0.10
+GigabitEthernet0/0.10 is up, line protocol is up (connected)
+  Internet address is 10.10.0.1/24
+  Outgoing access list is not set
+  Inbound  access list is not set
+(other lines omitted)

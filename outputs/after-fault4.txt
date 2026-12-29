@@ -1,0 +1,15 @@
+Captured after all five faults were fixed.
+
+MAIN-R1#show ip route
+Gateway of last resort is not set
+     10.0.0.0/8 is variably subnetted, 9 subnets, 6 masks
+C       10.0.0.0/30 is directly connected, GigabitEthernet0/1
+L       10.0.0.1/32 is directly connected, GigabitEthernet0/1
+C       10.10.0.0/24 is directly connected, GigabitEthernet0/0.10
+L       10.10.0.1/32 is directly connected, GigabitEthernet0/0.10
+C       10.10.1.0/25 is directly connected, GigabitEthernet0/0.20
+L       10.10.1.1/32 is directly connected, GigabitEthernet0/0.20
+C       10.10.1.128/26 is directly connected, GigabitEthernet0/0.30
+L       10.10.1.129/32 is directly connected, GigabitEthernet0/0.30
+S       10.20.0.0/23 [1/0] via 10.0.0.2
+(code legend omitted)
