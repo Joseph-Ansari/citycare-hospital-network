@@ -1,3 +1,78 @@
+# Network monitoring with Zabbix
+
+Zabbix 7.0 on Ubuntu 22.04 in VirtualBox (NAT Network). `core-sw` and `server` are Ubuntu VMs: one stands in for a core switch, one is a server.
+
+## Hosts
+
+| Host | IP | Templates |
+|---|---|---|
+| core-sw | 10.0.2.101 | Linux by Zabbix agent, ICMP Ping |
+| server | 10.0.2.102 | Linux by Zabbix agent, ICMP Ping |
+
+![hosts](outputs/screenshots/zabbix/hosts.png)
+
+## Items
+
+The agent template collects system metrics. The triggers use these ping items (1 minute interval):
+
+| Item | Key |
+|---|---|
+| ICMP ping | `icmpping` |
+| ICMP loss | `icmppingloss` |
+| ICMP response time | `icmppingsec` |
+
+![items](outputs/screenshots/zabbix/items.png)
+
+## Triggers (on both hosts)
+
+| Trigger | Severity | Expression |
+|---|---|---|
+| Link Down | High | `max(/HOST/icmpping,#2)=0` |
+| High latency | Warning | `avg(/HOST/icmppingsec,#3)>0.1` |
+
+"Link Down" needs two failed pings, so one lost packet does not raise an alert. "High latency" means an average above 100 ms. It was configured but not fired in testing.
+
+![triggers-core-sw](outputs/screenshots/zabbix/triggers-core-sw.png)
+![triggers-server](outputs/screenshots/zabbix/triggers-server.png)
+
+## Measured result
+
+The virtual cable of `core-sw` was disconnected and reconnected.
+
+| Event | Time (UTC, 30 Dec 2026) | Measured |
+|---|---|---|
+| core-sw link cut | 10:14:23 | |
+| "Link Down" alert | 10:15:31 | 68 s after the cut |
+| Link restored | 10:16:33 | |
+| Problem resolved | 10:17:31 | 58 s after restore |
+
+The network recovered when the cable was reconnected, and Zabbix closed the problem by itself. Full record: [zabbix-result.md](outputs/zabbix-result.md).
+
+![alert](outputs/screenshots/zabbix/alert.png)
+![test-times](outputs/screenshots/zabbix/test-times.png)
+![resolved](outputs/screenshots/zabbix/resolved.png)
+![dashboard](outputs/screenshots/zabbix/dashboard.png)
+
+The dashboard shot is from a second outage.
+
+## Trade-off: virtual machines instead of real switches
+
+Linux VMs cost nothing and are safe to break, and the agent is quick to set up. They do not behave like switches: there are no switch ports, VLANs or spanning tree to watch. On real devices I would use SNMP to read each port's status. A shorter ping interval would alert sooner but add load.
+
+## What Zabbix would have caught among the five earlier faults
+
+This is an assessment; these faults were not replayed against Zabbix.
+
+| Fault | Caught? | What it needs |
+|---|---|---|
+| 1. Ward PC port shut down | Yes | Ping on the PC, or SNMP port status |
+| 2. VLAN 20 removed from trunk | Only with a probe in VLAN 20 | Ping a VLAN 20 address across the trunk |
+| 3. Port security violation | Yes | Ping on the PC, or SNMP port status |
+| 4. Static route removed | Yes, if probing across campuses | Ping from Main to an Annex address |
+| 5. ACL blocking web traffic | Not with these triggers | An HTTP or TCP 80 check from the Wards VLAN, since ping still works |
+
+---
+
 # CityCare Hospital: OPNsense edge firewall (Task 12)
 
 Previous lab work: [TASK11.md](TASK11.md). The firewall is a VirtualBox model of the hospital edge; Packet Tracer is not connected to it.
