@@ -10,3 +10,5 @@ for name, ip in [("core-sw", "10.0.2.101"), ("server", "10.0.2.102")]:
     open(f"backups/{name}-{time.strftime('%Y%m%d-%H%M%S')}.conf", "w").write(cfg)
     ok = "PermitRootLogin no" in cfg.splitlines()
     print(name, "COMPLIANT" if ok else "DRIFT")
+    os.makedirs("reports", exist_ok=True)
+    open(time.strftime("reports/compliance-%Y%m%d.txt"), "a").write(time.strftime("%H:%M:%S ") + name + (" COMPLIANT\n" if ok else " DRIFT\n"))

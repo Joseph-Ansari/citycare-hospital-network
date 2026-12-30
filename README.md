@@ -14,6 +14,7 @@
 | fix.yml | Ansible: sets `PermitRootLogin no`, restarts SSH |
 | hosts | Ansible inventory |
 | backups/ | timestamped config copies |
+| reports/ | dated compliance results |
 
 ## Flow
 ```mermaid
