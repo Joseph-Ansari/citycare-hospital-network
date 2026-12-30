@@ -1,3 +1,4 @@
+
 # Ping test table: every VLAN to every other VLAN, both campuses
 
 | From \ To | Main Wards | Main Clinics | Main Admin | Annex Wards | Annex Clinics | Annex Admin |
