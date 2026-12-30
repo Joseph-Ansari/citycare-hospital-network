@@ -1,3 +1,4 @@
+
 # Troubleshooting log: CityCare Hospital
 
 ## Fix summary
