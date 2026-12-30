@@ -1,3 +1,55 @@
+# Task 14: Config backup, compliance check and auto-fix
+
+## Hosts
+| Host | IP | Role |
+|---|---|---|
+| zabbix | 10.0.2.3 | runs script and playbook |
+| core-sw | 10.0.2.101 | simulated switch |
+| server | 10.0.2.102 | server |
+
+## Files
+| File | Purpose |
+|---|---|
+| check.py | Netmiko: backs up sshd_config, reports COMPLIANT or DRIFT |
+| fix.yml | Ansible: sets `PermitRootLogin no`, restarts SSH |
+| hosts | Ansible inventory |
+| backups/ | timestamped config copies |
+
+## Flow
+```mermaid
+flowchart LR
+A[check.py: backup and check] -->|DRIFT| B[fix.yml] --> C[check.py again] --> D[COMPLIANT]
+```
+
+## Handover: how to run
+1. `sudo apt install -y python3-netmiko ansible`
+2. Copy the SSH key to both hosts with `ssh-copy-id`.
+3. `python3 check.py`
+4. If DRIFT: `ansible-playbook -i hosts fix.yml -K`, then check again.
+
+## Limits
+- Checks one setting only, in the main sshd_config file.
+- Run by hand, not scheduled.
+
+## Evidence
+### before-drift
+![](screenshots/1-before-drift.png)
+
+### playbook
+![](screenshots/2-playbook.png)
+
+### compliant
+![](screenshots/3-compliant.png)
+
+### drift-test
+![](screenshots/4-drift-test.png)
+
+### fixed
+![](screenshots/5-fixed.png)
+
+
+---
+
 # Network monitoring with Zabbix
 
 Zabbix 7.0 on Ubuntu 22.04 in VirtualBox (NAT Network). `core-sw` and `server` are Ubuntu VMs: one stands in for a core switch, one is a server.
